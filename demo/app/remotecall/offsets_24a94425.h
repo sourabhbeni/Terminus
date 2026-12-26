@@ -209,6 +209,7 @@ typedef enum {
     KRWDuoRemoteCallTarget24A94425,
     KRWDuoRemoteCallTarget24A446,
     KRWDuoRemoteCallTarget24B156H18,
+    KRWDuoRemoteCallTarget24A446H18,
 } KRWDuoRemoteCallTarget;
 
 static inline int KRWDuoSystemValueEquals(const char *name,
@@ -238,6 +239,15 @@ static inline KRWDuoRemoteCallTarget KRWDuoRemoteCallCurrentTarget(void)
         } else if (KRWDuoSystemValueEquals("hw.machine", "iPhone18,2") &&
                    KRWDuoSystemValueEquals("kern.osversion", "24B156")) {
             target = KRWDuoRemoteCallTarget24B156H18;
+        } else if (KRWDuoSystemValueEquals("hw.machine", "iPhone18,1") &&
+                   KRWDuoSystemValueEquals("kern.osversion", "24A446")) {
+            target = KRWDuoRemoteCallTarget24A446H18;
+        } else if (KRWDuoSystemValueEquals("hw.machine", "iPhone18,2") &&
+                   KRWDuoSystemValueEquals("kern.osversion", "24A446")) {
+            // Derived/unvalidated: iPhone18,2/24A446 ships the identical
+            // kernelcache (same SHA-256) as iPhone18,1/24A446, so the
+            // exact-build RemoteCall offsets are the same.
+            target = KRWDuoRemoteCallTarget24A446H18;
         } else {
             target = KRWDuoRemoteCallTargetUnsupported;
         }
@@ -285,6 +295,41 @@ KRWDuoRemoteCallOffsetsForCurrentTarget(void)
             offsets.thread_ast = 0x43c;
             offsets.thread_size = 0x5e0;
             offsets.thread_zone_element_size = 0x7e0;
+            offsets.thread_mach_exc_os_reason = 0x3c0;
+            offsets.thread_mach_exc_type = 0x3c4;
+            offsets.thread_mach_exc_code = 0x3c8;
+            offsets.thread_mach_exc_subcode = 0x3d0;
+        });
+        return &offsets;
+    }
+    if (target == KRWDuoRemoteCallTarget24A446H18) {
+        static dispatch_once_t once;
+        static KRWDuoRemoteCallOffsets offsets;
+        dispatch_once(&once, ^{
+            offsets = kKRWDuoRemoteCallOffsets24A94425;
+            /* Exact iPhone18,1/24A446 matches.  proc_iterate begins at
+             * 0xfffffe000b0f9554 and loads allproc at +0xfc.  proc_find
+             * begins at 0xfffffe000b0f1bf8 and loads the PID descriptor at
+             * +0x9c.  convert_port_to_task begins at 0xfffffe000abc9328 and
+             * loads the platform policy pointer at +0x6c. */
+            offsets.allproc = UINT64_C(0xfffffe000b79c840);
+            offsets.pid_hash_descriptor = UINT64_C(0xfffffe000b853618);
+            offsets.platform_task_policy = UINT64_C(0xfffffe0007ea1600);
+            /* Exact create-port path at 0xfffffe000abc8664 stores the
+             * authenticated type-13 thread port at +0x458.  +0x460 is the
+             * following zeroed qword pair on this H18 layout. */
+            offsets.thread_control_port = 0x458;
+            /* get_thread_ro at 0xfffffe000ac4b05c loads thread+0x420,
+             * validates tro_owner at +0, and get_threadtask loads +0x28. */
+            offsets.thread_t_tro = 0x420;
+            offsets.thread_task_threads = 0x410;
+            offsets.thread_mutex_lck_mtx_data = 0x448;
+            offsets.thread_ctid = 0x4f8;
+            offsets.thread_ipc_active = 0x43b;
+            offsets.thread_ast = 0x43c;
+            offsets.thread_size = 0x5e0;
+            offsets.thread_zone_element_size = 0x7e0;
+            /* Exact guard-delivery stores at 0xfffffe000ac23828..34. */
             offsets.thread_mach_exc_os_reason = 0x3c0;
             offsets.thread_mach_exc_type = 0x3c4;
             offsets.thread_mach_exc_code = 0x3c8;

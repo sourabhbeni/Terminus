@@ -1,0 +1,331 @@
+2026-12-26T12:44:18.194+08:00  SESSION_START id=AEAD6CBB-602D-4E01-A474-AA41691184F8
+2026-12-26T12:44:18.197+08:00  TARGET iphone18,1-24A446-kaslr
+2026-12-26T12:44:18.202+08:00  HWX_LAYOUT generic_read promoted=0x4798,0x48cc common=0x5608,0x573c symbol=80 common_index=17 capacity=32 source_run=7
+2026-12-26T12:44:18.206+08:00  HWX_LAYOUT zero maps=0x4338/0x446c,0x545c/0x5590
+2026-12-26T12:44:18.210+08:00  templates verified (read/write_max/write_exact/zero64) hwx_subtype=10
+2026-12-26T12:44:18.215+08:00  KASLR CACHE HIT slide=0x0000000048f6c000 base=0xfffffe004ff78000
+2026-12-26T12:44:18.226+08:00  KRW POINTERS static=0xfffffe000700c000 slide=0x0000000048f6c000 base=0xfffffe004ff78000 top=0xfffffe0054930000 trace_ring=0xfffffe00548ecee0 scratch=0xfffffe0054901ee0
+2026-12-26T12:44:18.230+08:00  EXACT_SCRATCH SKIP route=h18_zero_max transient_target_zero=1
+2026-12-26T12:44:18.233+08:00  KASLR PASS slide=0x0000000048f6c000 base=0xfffffe004ff78000 scratch=0xfffffe0054901ee0 qos=21 exact_store=ready fixed_copyout_relay=ready
+2026-12-26T12:44:18.237+08:00  write64_max begin target=0xfffffe0054680150 value=0xffffffffffffffff
+2026-12-26T12:44:18.275+08:00  write64_max issued target=0xfffffe0054680150 value=0xffffffffffffffff transport=loaded elapsed_ms=38
+2026-12-26T12:44:18.278+08:00  write64_max begin target=0xfffffe0054680158 value=0x0000000000000100
+2026-12-26T12:44:18.297+08:00  write64_max issued target=0xfffffe0054680158 value=0x0000000000000100 transport=loaded elapsed_ms=18
+2026-12-26T12:44:18.301+08:00  write64_max begin target=0xfffffe00549044b0 value=0xfffffe0054904500
+2026-12-26T12:44:18.326+08:00  write64_max issued target=0xfffffe00549044b0 value=0xfffffe0054904500 transport=loaded elapsed_ms=25
+2026-12-26T12:44:18.330+08:00  write64_max begin target=0xfffffe00549044b8 value=0xfffffe0054904500
+2026-12-26T12:44:18.357+08:00  write64_max issued target=0xfffffe00549044b8 value=0xfffffe0054904500 transport=loaded elapsed_ms=27
+2026-12-26T12:44:18.361+08:00  write64_max begin target=0xfffffe00549044c0 value=0xfffffe0054904500
+2026-12-26T12:44:19.921+08:00  write64_max issued target=0xfffffe00549044c0 value=0xfffffe0054904500 transport=loaded elapsed_ms=1559
+2026-12-26T12:44:19.928+08:00  write64_max begin target=0xfffffe00549044e0 value=0xfffffe0054904500
+2026-12-26T12:44:19.959+08:00  write64_max issued target=0xfffffe00549044e0 value=0xfffffe0054904500 transport=loaded elapsed_ms=31
+2026-12-26T12:44:19.966+08:00  write64_max begin target=0xfffffe00549044e8 value=0xfffffe0054904508
+2026-12-26T12:44:19.993+08:00  write64_max issued target=0xfffffe00549044e8 value=0xfffffe0054904508 transport=loaded elapsed_ms=27
+2026-12-26T12:44:19.996+08:00  write64_max begin target=0xfffffe00549044f0 value=0xfffffe0054904508
+2026-12-26T12:44:20.020+08:00  write64_max issued target=0xfffffe00549044f0 value=0xfffffe0054904508 transport=loaded elapsed_ms=23
+2026-12-26T12:44:20.023+08:00  write64_max begin target=0xfffffe0054904500 value=0xfffffe0054904520
+2026-12-26T12:44:21.555+08:00  write64_max issued target=0xfffffe0054904500 value=0xfffffe0054904520 transport=loaded elapsed_ms=1532
+2026-12-26T12:44:21.560+08:00  write64_max begin target=0xfffffe0054904550 value=0x00000000000a0000
+2026-12-26T12:44:21.592+08:00  write64_max issued target=0xfffffe0054904550 value=0x00000000000a0000 transport=loaded elapsed_ms=31
+2026-12-26T12:44:21.598+08:00  H18_ZERO_REDIRECT READY procedure=0xfffffe00549043e0 vector=0xfffffe0054904500 descriptor=0xfffffe0054904520
+2026-12-26T12:44:21.608+08:00  zero64 begin target=0xfffffe0054680168
+2026-12-26T12:44:21.633+08:00  zero64 issued target=0xfffffe0054680168 transport=post-store-reject elapsed_ms=25
+2026-12-26T12:44:21.637+08:00  write64_max begin target=0xfffffe0054680168 value=0xfffffe0054680230
+2026-12-26T12:44:21.659+08:00  write64_max issued target=0xfffffe0054680168 value=0xfffffe0054680230 transport=loaded elapsed_ms=21
+2026-12-26T12:44:21.665+08:00  bootstrap_write64 composed disposable=0xfffffe0054680168 value=0xfffffe0054680230
+2026-12-26T12:44:22.874+08:00  write64_exact settle_ms=1200 route=h18_zero_max
+2026-12-26T12:44:22.882+08:00  write64_exact PASS target=0xfffffe0054680168 value=0xfffffe0054680230 route=h18_zero_max transient_target_zero=1 total_ms=4580
+2026-12-26T12:44:22.886+08:00  KBULK ACK_READY control=0xfffffe0054680150 data=0xfffffe00547811d0 observes=0xfffffe0054680230 flavor=5 count=12
+2026-12-26T12:44:22.890+08:00  write64_max begin target=0xfffffe0054680218 value=0xffffffffffffffff
+2026-12-26T12:44:22.923+08:00  write64_max issued target=0xfffffe0054680218 value=0xffffffffffffffff transport=loaded elapsed_ms=33
+2026-12-26T12:44:22.927+08:00  write64_max begin target=0xfffffe0054680220 value=0x0000000000000100
+2026-12-26T12:44:23.160+08:00  write64_max issued target=0xfffffe0054680220 value=0x0000000000000100 transport=loaded elapsed_ms=233
+2026-12-26T12:44:23.167+08:00  KBULK BEGIN control=0xfffffe0054680218 data=0xfffffe00547812cc flavor=3 count=4 window=0x10 ack=1
+2026-12-26T12:44:23.173+08:00  zero64 begin target=0xfffffe0054680230
+2026-12-26T12:44:23.179+08:00  zero64 issued target=0xfffffe0054680230 transport=post-store-reject elapsed_ms=6
+2026-12-26T12:44:23.179+08:00  write64_max begin target=0xfffffe0054680230 value=0xfffffe004ff78000
+2026-12-26T12:44:23.185+08:00  write64_max issued target=0xfffffe0054680230 value=0xfffffe004ff78000 transport=loaded elapsed_ms=5
+2026-12-26T12:44:23.185+08:00  bootstrap_write64 composed disposable=0xfffffe0054680230 value=0xfffffe004ff78000
+2026-12-26T12:44:23.185+08:00  KBULK ACK phase=read value=0xfffffe004ff78000 polls=1 elapsed_ms=0
+2026-12-26T12:44:23.185+08:00  KBULK LOAD_RELEASE phase=pointer-read-max handle=28569 queued=1 fallback=0
+2026-12-26T12:44:23.185+08:00  KBULK POINTER phase=read from=0xfffffe00547812cc to=0xfffffe004ff78000 route=h18_zero_max settle_ms=0 ack=1
+2026-12-26T12:44:23.185+08:00  KBULK WINDOW index=1 source=0xfffffe004ff78000 offset=0x0 size=0x10 retarget=1
+2026-12-26T12:44:23.185+08:00  write64_max begin target=0xfffffe0054680230 value=0xfffffe004ff78010
+2026-12-26T12:44:23.192+08:00  write64_max issued target=0xfffffe0054680230 value=0xfffffe004ff78010 transport=loaded elapsed_ms=6
+2026-12-26T12:44:23.192+08:00  KBULK ACK phase=read value=0xfffffe004ff78010 polls=1 elapsed_ms=0
+2026-12-26T12:44:23.192+08:00  KBULK LOAD_RELEASE phase=pointer-read-max handle=28580 queued=1 fallback=0
+2026-12-26T12:44:23.192+08:00  KBULK POINTER phase=read from=0xfffffe004ff78000 to=0xfffffe004ff78010 route=monotonic-max settle_ms=0 ack=1
+2026-12-26T12:44:23.192+08:00  KBULK WINDOW index=2 source=0xfffffe004ff78010 offset=0x0 size=0x10 retarget=1
+2026-12-26T12:44:23.192+08:00  KBULK WINDOW index=3 source=0xfffffe004ff78010 offset=0x0 size=0x10 retarget=0
+2026-12-26T12:44:23.192+08:00  write64_max begin target=0xfffffe0054680230 value=0xfffffe00549046f0
+2026-12-26T12:44:23.200+08:00  write64_max issued target=0xfffffe0054680230 value=0xfffffe00549046f0 transport=loaded elapsed_ms=7
+2026-12-26T12:44:23.200+08:00  KBULK ACK phase=read value=0xfffffe00549046f0 polls=1 elapsed_ms=0
+2026-12-26T12:44:23.200+08:00  KBULK LOAD_RELEASE phase=pointer-read-max handle=28591 queued=1 fallback=0
+2026-12-26T12:44:23.200+08:00  KBULK POINTER phase=read from=0xfffffe004ff78010 to=0xfffffe00549046f0 route=monotonic-max settle_ms=0 ack=1
+2026-12-26T12:44:23.200+08:00  KBULK WINDOW index=4 source=0xfffffe00549046f0 offset=0x0 size=0x8 retarget=1
+2026-12-26T12:44:23.200+08:00  KBULK WINDOW index=5 source=0xfffffe00549046f0 offset=0x0 size=0x8 retarget=0
+2026-12-26T12:44:23.200+08:00  zero64 begin target=0xfffffe00549046f0
+2026-12-26T12:44:23.206+08:00  zero64 issued target=0xfffffe00549046f0 transport=post-store-reject elapsed_ms=5
+2026-12-26T12:44:23.206+08:00  write64_max begin target=0xfffffe00549046f0 value=0x6b72772d66617374
+2026-12-26T12:44:23.211+08:00  write64_max issued target=0xfffffe00549046f0 value=0x6b72772d66617374 transport=loaded elapsed_ms=5
+2026-12-26T12:44:23.211+08:00  bootstrap_write64 composed disposable=0xfffffe00549046f0 value=0x6b72772d66617374
+2026-12-26T12:44:23.211+08:00  KBULK VALUE phase=write address=0xfffffe00549046f0 value=0x6b72772d66617374 polls=1 elapsed_ms=0
+2026-12-26T12:44:23.212+08:00  KBULK LOAD_RELEASE phase=value-write-max handle=28607 queued=1 fallback=0
+2026-12-26T12:44:23.212+08:00  KBULK WRITE address=0xfffffe00549046f0 from=0x0000000000000000 to=0x6b72772d66617374 route=h18_zero_max verified=1 elapsed_ms=11
+2026-12-26T12:44:23.212+08:00  KBULK WINDOW index=6 source=0xfffffe00549046f0 offset=0x0 size=0x8 retarget=0
+2026-12-26T12:44:23.212+08:00  KBULK WINDOW index=7 source=0xfffffe00549046f0 offset=0x0 size=0x8 retarget=0
+2026-12-26T12:44:23.212+08:00  zero64 begin target=0xfffffe00549046f0
+2026-12-26T12:44:23.217+08:00  zero64 issued target=0xfffffe00549046f0 transport=post-store-reject elapsed_ms=4
+2026-12-26T12:44:23.217+08:00  KBULK VALUE phase=write address=0xfffffe00549046f0 value=0x0000000000000000 polls=1 elapsed_ms=0
+2026-12-26T12:44:23.217+08:00  KBULK WRITE address=0xfffffe00549046f0 from=0x6b72772d66617374 to=0x0000000000000000 route=h18_zero_max verified=1 elapsed_ms=4
+2026-12-26T12:44:23.217+08:00  KBULK WINDOW index=8 source=0xfffffe00549046f0 offset=0x0 size=0x8 retarget=0
+2026-12-26T12:44:23.217+08:00  KBULK WINDOW index=9 source=0xfffffe00549046f0 offset=0x0 size=0x10 retarget=0
+2026-12-26T12:44:23.217+08:00  write64_max begin target=0xfffffe0054680230 value=0xfffffe0054904700
+2026-12-26T12:44:23.221+08:00  write64_max issued target=0xfffffe0054680230 value=0xfffffe0054904700 transport=loaded elapsed_ms=4
+2026-12-26T12:44:23.221+08:00  KBULK ACK phase=read value=0xfffffe0054904700 polls=1 elapsed_ms=0
+2026-12-26T12:44:23.221+08:00  KBULK LOAD_RELEASE phase=pointer-read-max handle=28623 queued=1 fallback=0
+2026-12-26T12:44:23.221+08:00  KBULK POINTER phase=read from=0xfffffe00549046f0 to=0xfffffe0054904700 route=monotonic-max settle_ms=0 ack=1
+2026-12-26T12:44:23.221+08:00  KBULK WINDOW index=10 source=0xfffffe0054904700 offset=0x0 size=0x10 retarget=1
+2026-12-26T12:44:23.221+08:00  write64_max begin target=0xfffffe0054680230 value=0xfffffe0054904710
+2026-12-26T12:44:23.227+08:00  write64_max issued target=0xfffffe0054680230 value=0xfffffe0054904710 transport=loaded elapsed_ms=5
+2026-12-26T12:44:23.227+08:00  KBULK ACK phase=read value=0xfffffe0054904710 polls=1 elapsed_ms=0
+2026-12-26T12:44:23.227+08:00  KBULK LOAD_RELEASE phase=pointer-read-max handle=28634 queued=1 fallback=0
+2026-12-26T12:44:23.227+08:00  KBULK POINTER phase=read from=0xfffffe0054904700 to=0xfffffe0054904710 route=monotonic-max settle_ms=0 ack=1
+2026-12-26T12:44:23.227+08:00  KBULK WINDOW index=11 source=0xfffffe0054904710 offset=0x0 size=0x10 retarget=1
+2026-12-26T12:44:23.227+08:00  write64_max begin target=0xfffffe0054680230 value=0xfffffe0054904720
+2026-12-26T12:44:23.232+08:00  write64_max issued target=0xfffffe0054680230 value=0xfffffe0054904720 transport=loaded elapsed_ms=5
+2026-12-26T12:44:23.232+08:00  KBULK ACK phase=read value=0xfffffe0054904720 polls=1 elapsed_ms=0
+2026-12-26T12:44:23.233+08:00  KBULK LOAD_RELEASE phase=pointer-read-max handle=28645 queued=1 fallback=0
+2026-12-26T12:44:23.233+08:00  KBULK POINTER phase=read from=0xfffffe0054904710 to=0xfffffe0054904720 route=monotonic-max settle_ms=0 ack=1
+2026-12-26T12:44:23.233+08:00  KBULK WINDOW index=12 source=0xfffffe0054904720 offset=0x0 size=0x10 retarget=1
+2026-12-26T12:44:23.233+08:00  zero64 begin target=0xfffffe0054680230
+2026-12-26T12:44:23.236+08:00  zero64 issued target=0xfffffe0054680230 transport=post-store-reject elapsed_ms=3
+2026-12-26T12:44:23.236+08:00  write64_max begin target=0xfffffe0054680230 value=0xfffffe00549046f0
+2026-12-26T12:44:23.239+08:00  write64_max issued target=0xfffffe0054680230 value=0xfffffe00549046f0 transport=loaded elapsed_ms=3
+2026-12-26T12:44:23.239+08:00  bootstrap_write64 composed disposable=0xfffffe0054680230 value=0xfffffe00549046f0
+2026-12-26T12:44:23.239+08:00  KBULK ACK phase=read value=0xfffffe00549046f0 polls=1 elapsed_ms=0
+2026-12-26T12:44:23.240+08:00  KBULK LOAD_RELEASE phase=pointer-read-max handle=28661 queued=1 fallback=0
+2026-12-26T12:44:23.240+08:00  KBULK POINTER phase=read from=0xfffffe0054904720 to=0xfffffe00549046f0 route=h18_zero_max settle_ms=0 ack=1
+2026-12-26T12:44:23.240+08:00  KBULK WINDOW index=13 source=0xfffffe00549046f0 offset=0x0 size=0x10 retarget=1
+2026-12-26T12:44:23.240+08:00  write64_max begin target=0xfffffe0054680230 value=0xfffffe0054904700
+2026-12-26T12:44:23.243+08:00  write64_max issued target=0xfffffe0054680230 value=0xfffffe0054904700 transport=loaded elapsed_ms=3
+2026-12-26T12:44:23.243+08:00  KBULK ACK phase=read value=0xfffffe0054904700 polls=1 elapsed_ms=0
+2026-12-26T12:44:23.243+08:00  KBULK LOAD_RELEASE phase=pointer-read-max handle=28672 queued=1 fallback=0
+2026-12-26T12:44:23.243+08:00  KBULK POINTER phase=read from=0xfffffe00549046f0 to=0xfffffe0054904700 route=monotonic-max settle_ms=0 ack=1
+2026-12-26T12:44:23.243+08:00  KBULK WINDOW index=14 source=0xfffffe0054904700 offset=0x0 size=0x8 retarget=1
+2026-12-26T12:44:23.243+08:00  zero64 begin target=0xfffffe0054680230
+2026-12-26T12:44:23.246+08:00  zero64 issued target=0xfffffe0054680230 transport=post-store-reject elapsed_ms=2
+2026-12-26T12:44:23.246+08:00  write64_max begin target=0xfffffe0054680230 value=0xfffffe00549046f0
+2026-12-26T12:44:23.249+08:00  write64_max issued target=0xfffffe0054680230 value=0xfffffe00549046f0 transport=loaded elapsed_ms=2
+2026-12-26T12:44:23.249+08:00  bootstrap_write64 composed disposable=0xfffffe0054680230 value=0xfffffe00549046f0
+2026-12-26T12:44:23.249+08:00  KBULK ACK phase=read value=0xfffffe00549046f0 polls=1 elapsed_ms=0
+2026-12-26T12:44:23.249+08:00  KBULK LOAD_RELEASE phase=pointer-read-max handle=28688 queued=1 fallback=0
+2026-12-26T12:44:23.249+08:00  KBULK POINTER phase=read from=0xfffffe0054904700 to=0xfffffe00549046f0 route=h18_zero_max settle_ms=0 ack=1
+2026-12-26T12:44:23.249+08:00  KBULK WINDOW index=15 source=0xfffffe00549046f0 offset=0x0 size=0x8 retarget=1
+2026-12-26T12:44:23.249+08:00  zero64 begin target=0xfffffe00549046f0
+2026-12-26T12:44:23.252+08:00  zero64 issued target=0xfffffe00549046f0 transport=post-store-reject elapsed_ms=2
+2026-12-26T12:44:23.252+08:00  write64_max begin target=0xfffffe00549046f0 value=0x4544434241000000
+2026-12-26T12:44:23.254+08:00  write64_max issued target=0xfffffe00549046f0 value=0x4544434241000000 transport=loaded elapsed_ms=2
+2026-12-26T12:44:23.254+08:00  bootstrap_write64 composed disposable=0xfffffe00549046f0 value=0x4544434241000000
+2026-12-26T12:44:23.254+08:00  KBULK VALUE phase=write address=0xfffffe00549046f0 value=0x4544434241000000 polls=1 elapsed_ms=0
+2026-12-26T12:44:23.254+08:00  KBULK LOAD_RELEASE phase=value-write-max handle=28704 queued=1 fallback=0
+2026-12-26T12:44:23.254+08:00  KBULK WRITE address=0xfffffe00549046f0 from=0x0000000000000000 to=0x4544434241000000 route=h18_zero_max verified=1 elapsed_ms=5
+2026-12-26T12:44:23.254+08:00  KBULK WINDOW index=16 source=0xfffffe00549046f0 offset=0x8 size=0x8 retarget=0
+2026-12-26T12:44:23.254+08:00  zero64 begin target=0xfffffe00549046f8
+2026-12-26T12:44:23.257+08:00  zero64 issued target=0xfffffe00549046f8 transport=post-store-reject elapsed_ms=2
+2026-12-26T12:44:23.257+08:00  write64_max begin target=0xfffffe00549046f8 value=0x4d4c4b4a49484746
+2026-12-26T12:44:23.259+08:00  write64_max issued target=0xfffffe00549046f8 value=0x4d4c4b4a49484746 transport=loaded elapsed_ms=2
+2026-12-26T12:44:23.259+08:00  bootstrap_write64 composed disposable=0xfffffe00549046f8 value=0x4d4c4b4a49484746
+2026-12-26T12:44:23.259+08:00  KBULK VALUE phase=write address=0xfffffe00549046f8 value=0x4d4c4b4a49484746 polls=1 elapsed_ms=0
+2026-12-26T12:44:23.260+08:00  KBULK LOAD_RELEASE phase=value-write-max handle=28720 queued=1 fallback=0
+2026-12-26T12:44:23.260+08:00  KBULK WRITE address=0xfffffe00549046f8 from=0x0000000000000000 to=0x4d4c4b4a49484746 route=h18_zero_max verified=1 elapsed_ms=5
+2026-12-26T12:44:23.260+08:00  write64_max begin target=0xfffffe0054680230 value=0xfffffe0054904700
+2026-12-26T12:44:23.262+08:00  write64_max issued target=0xfffffe0054680230 value=0xfffffe0054904700 transport=loaded elapsed_ms=2
+2026-12-26T12:44:23.262+08:00  KBULK ACK phase=read value=0xfffffe0054904700 polls=1 elapsed_ms=0
+2026-12-26T12:44:23.262+08:00  KBULK LOAD_RELEASE phase=pointer-read-max handle=28727 queued=1 fallback=0
+2026-12-26T12:44:23.262+08:00  KBULK POINTER phase=read from=0xfffffe00549046f0 to=0xfffffe0054904700 route=monotonic-max settle_ms=0 ack=1
+2026-12-26T12:44:23.262+08:00  KBULK WINDOW index=17 source=0xfffffe0054904700 offset=0x0 size=0x8 retarget=1
+2026-12-26T12:44:23.262+08:00  zero64 begin target=0xfffffe0054904700
+2026-12-26T12:44:23.265+08:00  zero64 issued target=0xfffffe0054904700 transport=post-store-reject elapsed_ms=2
+2026-12-26T12:44:23.265+08:00  write64_max begin target=0xfffffe0054904700 value=0x0000535251504f4e
+2026-12-26T12:44:23.267+08:00  write64_max issued target=0xfffffe0054904700 value=0x0000535251504f4e transport=loaded elapsed_ms=2
+2026-12-26T12:44:23.267+08:00  bootstrap_write64 composed disposable=0xfffffe0054904700 value=0x0000535251504f4e
+2026-12-26T12:44:23.267+08:00  KBULK VALUE phase=write address=0xfffffe0054904700 value=0x0000535251504f4e polls=1 elapsed_ms=0
+2026-12-26T12:44:23.267+08:00  KBULK LOAD_RELEASE phase=value-write-max handle=28747 queued=1 fallback=0
+2026-12-26T12:44:23.267+08:00  KBULK WRITE address=0xfffffe0054904700 from=0x0000000000000000 to=0x0000535251504f4e route=h18_zero_max verified=1 elapsed_ms=5
+2026-12-26T12:44:23.267+08:00  zero64 begin target=0xfffffe0054680230
+2026-12-26T12:44:23.270+08:00  zero64 issued target=0xfffffe0054680230 transport=post-store-reject elapsed_ms=2
+2026-12-26T12:44:23.270+08:00  write64_max begin target=0xfffffe0054680230 value=0xfffffe00549046f0
+2026-12-26T12:44:23.272+08:00  write64_max issued target=0xfffffe0054680230 value=0xfffffe00549046f0 transport=loaded elapsed_ms=2
+2026-12-26T12:44:23.272+08:00  bootstrap_write64 composed disposable=0xfffffe0054680230 value=0xfffffe00549046f0
+2026-12-26T12:44:23.272+08:00  KBULK ACK phase=read value=0xfffffe00549046f0 polls=1 elapsed_ms=0
+2026-12-26T12:44:23.272+08:00  KBULK LOAD_RELEASE phase=pointer-read-max handle=28763 queued=1 fallback=0
+2026-12-26T12:44:23.272+08:00  KBULK POINTER phase=read from=0xfffffe0054904700 to=0xfffffe00549046f0 route=h18_zero_max settle_ms=0 ack=1
+2026-12-26T12:44:23.272+08:00  KBULK WINDOW index=18 source=0xfffffe00549046f0 offset=0x0 size=0x10 retarget=1
+2026-12-26T12:44:23.272+08:00  write64_max begin target=0xfffffe0054680230 value=0xfffffe0054904700
+2026-12-26T12:44:23.275+08:00  write64_max issued target=0xfffffe0054680230 value=0xfffffe0054904700 transport=loaded elapsed_ms=2
+2026-12-26T12:44:23.275+08:00  KBULK ACK phase=read value=0xfffffe0054904700 polls=1 elapsed_ms=0
+2026-12-26T12:44:23.275+08:00  KBULK LOAD_RELEASE phase=pointer-read-max handle=28770 queued=1 fallback=0
+2026-12-26T12:44:23.275+08:00  KBULK POINTER phase=read from=0xfffffe00549046f0 to=0xfffffe0054904700 route=monotonic-max settle_ms=0 ack=1
+2026-12-26T12:44:23.275+08:00  KBULK WINDOW index=19 source=0xfffffe0054904700 offset=0x0 size=0x8 retarget=1
+2026-12-26T12:44:23.275+08:00  KBULK BUFFER_WRITE address=0xfffffe00549046f3 size=0x13 envelope=0xfffffe00549046f0+0x18 qwords=3 changed=3 verified=1 elapsed_ms=42
+2026-12-26T12:44:23.275+08:00  zero64 begin target=0xfffffe0054680230
+2026-12-26T12:44:23.277+08:00  zero64 issued target=0xfffffe0054680230 transport=post-store-reject elapsed_ms=2
+2026-12-26T12:44:23.277+08:00  write64_max begin target=0xfffffe0054680230 value=0xfffffe00549046f0
+2026-12-26T12:44:23.279+08:00  write64_max issued target=0xfffffe0054680230 value=0xfffffe00549046f0 transport=loaded elapsed_ms=2
+2026-12-26T12:44:23.279+08:00  bootstrap_write64 composed disposable=0xfffffe0054680230 value=0xfffffe00549046f0
+2026-12-26T12:44:23.279+08:00  KBULK ACK phase=read value=0xfffffe00549046f0 polls=1 elapsed_ms=0
+2026-12-26T12:44:23.280+08:00  KBULK LOAD_RELEASE phase=pointer-read-max handle=28790 queued=1 fallback=0
+2026-12-26T12:44:23.280+08:00  KBULK POINTER phase=read from=0xfffffe0054904700 to=0xfffffe00549046f0 route=h18_zero_max settle_ms=0 ack=1
+2026-12-26T12:44:23.280+08:00  KBULK WINDOW index=20 source=0xfffffe00549046f0 offset=0x0 size=0x10 retarget=1
+2026-12-26T12:44:23.280+08:00  write64_max begin target=0xfffffe0054680230 value=0xfffffe0054904700
+2026-12-26T12:44:23.282+08:00  write64_max issued target=0xfffffe0054680230 value=0xfffffe0054904700 transport=loaded elapsed_ms=2
+2026-12-26T12:44:23.282+08:00  KBULK ACK phase=read value=0xfffffe0054904700 polls=1 elapsed_ms=0
+2026-12-26T12:44:23.283+08:00  KBULK LOAD_RELEASE phase=pointer-read-max handle=28801 queued=1 fallback=0
+2026-12-26T12:44:23.283+08:00  KBULK POINTER phase=read from=0xfffffe00549046f0 to=0xfffffe0054904700 route=monotonic-max settle_ms=0 ack=1
+2026-12-26T12:44:23.283+08:00  KBULK WINDOW index=21 source=0xfffffe0054904700 offset=0x0 size=0x10 retarget=1
+2026-12-26T12:44:23.283+08:00  write64_max begin target=0xfffffe0054680230 value=0xfffffe0054904710
+2026-12-26T12:44:23.285+08:00  write64_max issued target=0xfffffe0054680230 value=0xfffffe0054904710 transport=loaded elapsed_ms=2
+2026-12-26T12:44:23.285+08:00  KBULK ACK phase=read value=0xfffffe0054904710 polls=1 elapsed_ms=0
+2026-12-26T12:44:23.285+08:00  KBULK LOAD_RELEASE phase=pointer-read-max handle=28812 queued=1 fallback=0
+2026-12-26T12:44:23.285+08:00  KBULK POINTER phase=read from=0xfffffe0054904700 to=0xfffffe0054904710 route=monotonic-max settle_ms=0 ack=1
+2026-12-26T12:44:23.285+08:00  KBULK WINDOW index=22 source=0xfffffe0054904710 offset=0x0 size=0x10 retarget=1
+2026-12-26T12:44:23.285+08:00  write64_max begin target=0xfffffe0054680230 value=0xfffffe0054904720
+2026-12-26T12:44:23.288+08:00  write64_max issued target=0xfffffe0054680230 value=0xfffffe0054904720 transport=loaded elapsed_ms=2
+2026-12-26T12:44:23.288+08:00  KBULK ACK phase=read value=0xfffffe0054904720 polls=1 elapsed_ms=0
+2026-12-26T12:44:23.288+08:00  KBULK LOAD_RELEASE phase=pointer-read-max handle=28823 queued=1 fallback=0
+2026-12-26T12:44:23.288+08:00  KBULK POINTER phase=read from=0xfffffe0054904710 to=0xfffffe0054904720 route=monotonic-max settle_ms=0 ack=1
+2026-12-26T12:44:23.288+08:00  KBULK WINDOW index=23 source=0xfffffe0054904720 offset=0x0 size=0x10 retarget=1
+2026-12-26T12:44:23.288+08:00  zero64 begin target=0xfffffe0054680230
+2026-12-26T12:44:23.290+08:00  zero64 issued target=0xfffffe0054680230 transport=post-store-reject elapsed_ms=2
+2026-12-26T12:44:23.290+08:00  write64_max begin target=0xfffffe0054680230 value=0xfffffe00549046f0
+2026-12-26T12:44:23.292+08:00  write64_max issued target=0xfffffe0054680230 value=0xfffffe00549046f0 transport=loaded elapsed_ms=2
+2026-12-26T12:44:23.292+08:00  bootstrap_write64 composed disposable=0xfffffe0054680230 value=0xfffffe00549046f0
+2026-12-26T12:44:23.292+08:00  KBULK ACK phase=read value=0xfffffe00549046f0 polls=1 elapsed_ms=0
+2026-12-26T12:44:23.292+08:00  KBULK LOAD_RELEASE phase=pointer-read-max handle=28839 queued=1 fallback=0
+2026-12-26T12:44:23.292+08:00  KBULK POINTER phase=read from=0xfffffe0054904720 to=0xfffffe00549046f0 route=h18_zero_max settle_ms=0 ack=1
+2026-12-26T12:44:23.292+08:00  KBULK WINDOW index=24 source=0xfffffe00549046f0 offset=0x0 size=0x10 retarget=1
+2026-12-26T12:44:23.292+08:00  write64_max begin target=0xfffffe0054680230 value=0xfffffe0054904700
+2026-12-26T12:44:23.295+08:00  write64_max issued target=0xfffffe0054680230 value=0xfffffe0054904700 transport=loaded elapsed_ms=2
+2026-12-26T12:44:23.295+08:00  KBULK ACK phase=read value=0xfffffe0054904700 polls=1 elapsed_ms=0
+2026-12-26T12:44:23.295+08:00  KBULK LOAD_RELEASE phase=pointer-read-max handle=28850 queued=1 fallback=0
+2026-12-26T12:44:23.295+08:00  KBULK POINTER phase=read from=0xfffffe00549046f0 to=0xfffffe0054904700 route=monotonic-max settle_ms=0 ack=1
+2026-12-26T12:44:23.295+08:00  KBULK WINDOW index=25 source=0xfffffe0054904700 offset=0x0 size=0x10 retarget=1
+2026-12-26T12:44:23.295+08:00  write64_max begin target=0xfffffe0054680230 value=0xfffffe0054904710
+2026-12-26T12:44:23.298+08:00  write64_max issued target=0xfffffe0054680230 value=0xfffffe0054904710 transport=loaded elapsed_ms=2
+2026-12-26T12:44:23.298+08:00  KBULK ACK phase=read value=0xfffffe0054904710 polls=1 elapsed_ms=0
+2026-12-26T12:44:23.298+08:00  KBULK LOAD_RELEASE phase=pointer-read-max handle=28861 queued=1 fallback=0
+2026-12-26T12:44:23.298+08:00  KBULK POINTER phase=read from=0xfffffe0054904700 to=0xfffffe0054904710 route=monotonic-max settle_ms=0 ack=1
+2026-12-26T12:44:23.298+08:00  KBULK WINDOW index=26 source=0xfffffe0054904710 offset=0x0 size=0x10 retarget=1
+2026-12-26T12:44:23.298+08:00  write64_max begin target=0xfffffe0054680230 value=0xfffffe0054904720
+2026-12-26T12:44:23.301+08:00  write64_max issued target=0xfffffe0054680230 value=0xfffffe0054904720 transport=loaded elapsed_ms=2
+2026-12-26T12:44:23.301+08:00  KBULK ACK phase=read value=0xfffffe0054904720 polls=1 elapsed_ms=0
+2026-12-26T12:44:23.301+08:00  KBULK LOAD_RELEASE phase=pointer-read-max handle=28872 queued=1 fallback=0
+2026-12-26T12:44:23.301+08:00  KBULK POINTER phase=read from=0xfffffe0054904710 to=0xfffffe0054904720 route=monotonic-max settle_ms=0 ack=1
+2026-12-26T12:44:23.301+08:00  KBULK WINDOW index=27 source=0xfffffe0054904720 offset=0x0 size=0x10 retarget=1
+2026-12-26T12:44:23.301+08:00  zero64 begin target=0xfffffe0054680230
+2026-12-26T12:44:23.303+08:00  zero64 issued target=0xfffffe0054680230 transport=post-store-reject elapsed_ms=1
+2026-12-26T12:44:23.303+08:00  write64_max begin target=0xfffffe0054680230 value=0xfffffe00549046f0
+2026-12-26T12:44:23.306+08:00  write64_max issued target=0xfffffe0054680230 value=0xfffffe00549046f0 transport=loaded elapsed_ms=2
+2026-12-26T12:44:23.306+08:00  bootstrap_write64 composed disposable=0xfffffe0054680230 value=0xfffffe00549046f0
+2026-12-26T12:44:23.306+08:00  KBULK ACK phase=read value=0xfffffe00549046f0 polls=1 elapsed_ms=0
+2026-12-26T12:44:23.306+08:00  KBULK LOAD_RELEASE phase=pointer-read-max handle=28888 queued=1 fallback=0
+2026-12-26T12:44:23.306+08:00  KBULK POINTER phase=read from=0xfffffe0054904720 to=0xfffffe00549046f0 route=h18_zero_max settle_ms=0 ack=1
+2026-12-26T12:44:23.306+08:00  KBULK WINDOW index=28 source=0xfffffe00549046f0 offset=0x0 size=0x8 retarget=1
+2026-12-26T12:44:23.306+08:00  zero64 begin target=0xfffffe00549046f0
+2026-12-26T12:44:23.308+08:00  zero64 issued target=0xfffffe00549046f0 transport=post-store-reject elapsed_ms=2
+2026-12-26T12:44:23.308+08:00  KBULK VALUE phase=write address=0xfffffe00549046f0 value=0x0000000000000000 polls=1 elapsed_ms=0
+2026-12-26T12:44:23.308+08:00  KBULK WRITE address=0xfffffe00549046f0 from=0x4544434241000000 to=0x0000000000000000 route=h18_zero_max verified=1 elapsed_ms=2
+2026-12-26T12:44:23.308+08:00  KBULK WINDOW index=29 source=0xfffffe00549046f0 offset=0x8 size=0x8 retarget=0
+2026-12-26T12:44:23.308+08:00  zero64 begin target=0xfffffe00549046f8
+2026-12-26T12:44:23.310+08:00  zero64 issued target=0xfffffe00549046f8 transport=post-store-reject elapsed_ms=1
+2026-12-26T12:44:23.310+08:00  KBULK VALUE phase=write address=0xfffffe00549046f8 value=0x0000000000000000 polls=1 elapsed_ms=0
+2026-12-26T12:44:23.310+08:00  KBULK WRITE address=0xfffffe00549046f8 from=0x4d4c4b4a49484746 to=0x0000000000000000 route=h18_zero_max verified=1 elapsed_ms=1
+2026-12-26T12:44:23.310+08:00  write64_max begin target=0xfffffe0054680230 value=0xfffffe0054904700
+2026-12-26T12:44:23.312+08:00  write64_max issued target=0xfffffe0054680230 value=0xfffffe0054904700 transport=loaded elapsed_ms=2
+2026-12-26T12:44:23.312+08:00  KBULK ACK phase=read value=0xfffffe0054904700 polls=1 elapsed_ms=0
+2026-12-26T12:44:23.312+08:00  KBULK LOAD_RELEASE phase=pointer-read-max handle=28909 queued=1 fallback=0
+2026-12-26T12:44:23.312+08:00  KBULK POINTER phase=read from=0xfffffe00549046f0 to=0xfffffe0054904700 route=monotonic-max settle_ms=0 ack=1
+2026-12-26T12:44:23.312+08:00  KBULK WINDOW index=30 source=0xfffffe0054904700 offset=0x0 size=0x8 retarget=1
+2026-12-26T12:44:23.312+08:00  zero64 begin target=0xfffffe0054904700
+2026-12-26T12:44:23.315+08:00  zero64 issued target=0xfffffe0054904700 transport=post-store-reject elapsed_ms=2
+2026-12-26T12:44:23.315+08:00  KBULK VALUE phase=write address=0xfffffe0054904700 value=0x0000000000000000 polls=1 elapsed_ms=0
+2026-12-26T12:44:23.315+08:00  KBULK WRITE address=0xfffffe0054904700 from=0x0000535251504f4e to=0x0000000000000000 route=h18_zero_max verified=1 elapsed_ms=2
+2026-12-26T12:44:23.315+08:00  zero64 begin target=0xfffffe0054680230
+2026-12-26T12:44:23.316+08:00  zero64 issued target=0xfffffe0054680230 transport=post-store-reject elapsed_ms=1
+2026-12-26T12:44:23.316+08:00  write64_max begin target=0xfffffe0054680230 value=0xfffffe00549046f0
+2026-12-26T12:44:23.319+08:00  write64_max issued target=0xfffffe0054680230 value=0xfffffe00549046f0 transport=loaded elapsed_ms=2
+2026-12-26T12:44:23.319+08:00  bootstrap_write64 composed disposable=0xfffffe0054680230 value=0xfffffe00549046f0
+2026-12-26T12:44:23.319+08:00  KBULK ACK phase=read value=0xfffffe00549046f0 polls=1 elapsed_ms=0
+2026-12-26T12:44:23.319+08:00  KBULK LOAD_RELEASE phase=pointer-read-max handle=28930 queued=1 fallback=0
+2026-12-26T12:44:23.319+08:00  KBULK POINTER phase=read from=0xfffffe0054904700 to=0xfffffe00549046f0 route=h18_zero_max settle_ms=0 ack=1
+2026-12-26T12:44:23.319+08:00  KBULK WINDOW index=31 source=0xfffffe00549046f0 offset=0x0 size=0x10 retarget=1
+2026-12-26T12:44:23.319+08:00  write64_max begin target=0xfffffe0054680230 value=0xfffffe0054904700
+2026-12-26T12:44:23.321+08:00  write64_max issued target=0xfffffe0054680230 value=0xfffffe0054904700 transport=loaded elapsed_ms=2
+2026-12-26T12:44:23.321+08:00  KBULK ACK phase=read value=0xfffffe0054904700 polls=1 elapsed_ms=0
+2026-12-26T12:44:23.321+08:00  KBULK LOAD_RELEASE phase=pointer-read-max handle=28941 queued=1 fallback=0
+2026-12-26T12:44:23.321+08:00  KBULK POINTER phase=read from=0xfffffe00549046f0 to=0xfffffe0054904700 route=monotonic-max settle_ms=0 ack=1
+2026-12-26T12:44:23.321+08:00  KBULK WINDOW index=32 source=0xfffffe0054904700 offset=0x0 size=0x10 retarget=1
+2026-12-26T12:44:23.321+08:00  write64_max begin target=0xfffffe0054680230 value=0xfffffe0054904710
+2026-12-26T12:44:23.324+08:00  write64_max issued target=0xfffffe0054680230 value=0xfffffe0054904710 transport=loaded elapsed_ms=2
+2026-12-26T12:44:23.324+08:00  KBULK ACK phase=read value=0xfffffe0054904710 polls=1 elapsed_ms=0
+2026-12-26T12:44:23.324+08:00  KBULK LOAD_RELEASE phase=pointer-read-max handle=28948 queued=1 fallback=0
+2026-12-26T12:44:23.324+08:00  KBULK POINTER phase=read from=0xfffffe0054904700 to=0xfffffe0054904710 route=monotonic-max settle_ms=0 ack=1
+2026-12-26T12:44:23.324+08:00  KBULK WINDOW index=33 source=0xfffffe0054904710 offset=0x0 size=0x10 retarget=1
+2026-12-26T12:44:23.324+08:00  write64_max begin target=0xfffffe0054680230 value=0xfffffe0054904720
+2026-12-26T12:44:23.326+08:00  write64_max issued target=0xfffffe0054680230 value=0xfffffe0054904720 transport=loaded elapsed_ms=2
+2026-12-26T12:44:23.326+08:00  KBULK ACK phase=read value=0xfffffe0054904720 polls=1 elapsed_ms=0
+2026-12-26T12:44:23.326+08:00  KBULK LOAD_RELEASE phase=pointer-read-max handle=28959 queued=1 fallback=0
+2026-12-26T12:44:23.326+08:00  KBULK POINTER phase=read from=0xfffffe0054904710 to=0xfffffe0054904720 route=monotonic-max settle_ms=0 ack=1
+2026-12-26T12:44:23.326+08:00  KBULK WINDOW index=34 source=0xfffffe0054904720 offset=0x0 size=0x10 retarget=1
+2026-12-26T12:44:23.326+08:00  KBULK BUFFER_WRITE address=0xfffffe00549046f0 size=0x40 envelope=0xfffffe00549046f0+0x40 qwords=8 changed=3 verified=1 elapsed_ms=38
+2026-12-26T12:44:23.326+08:00  zero64 begin target=0xfffffe0054680230
+2026-12-26T12:44:23.328+08:00  zero64 issued target=0xfffffe0054680230 transport=post-store-reject elapsed_ms=1
+2026-12-26T12:44:23.328+08:00  write64_max begin target=0xfffffe0054680230 value=0xfffffe00549046f0
+2026-12-26T12:44:23.331+08:00  write64_max issued target=0xfffffe0054680230 value=0xfffffe00549046f0 transport=loaded elapsed_ms=2
+2026-12-26T12:44:23.331+08:00  bootstrap_write64 composed disposable=0xfffffe0054680230 value=0xfffffe00549046f0
+2026-12-26T12:44:23.331+08:00  KBULK ACK phase=read value=0xfffffe00549046f0 polls=1 elapsed_ms=0
+2026-12-26T12:44:23.331+08:00  KBULK LOAD_RELEASE phase=pointer-read-max handle=28979 queued=1 fallback=0
+2026-12-26T12:44:23.331+08:00  KBULK POINTER phase=read from=0xfffffe0054904720 to=0xfffffe00549046f0 route=h18_zero_max settle_ms=0 ack=1
+2026-12-26T12:44:23.331+08:00  KBULK WINDOW index=35 source=0xfffffe00549046f0 offset=0x0 size=0x10 retarget=1
+2026-12-26T12:44:23.331+08:00  write64_max begin target=0xfffffe0054680230 value=0xfffffe0054904700
+2026-12-26T12:44:23.334+08:00  write64_max issued target=0xfffffe0054680230 value=0xfffffe0054904700 transport=loaded elapsed_ms=2
+2026-12-26T12:44:23.334+08:00  KBULK ACK phase=read value=0xfffffe0054904700 polls=1 elapsed_ms=0
+2026-12-26T12:44:23.334+08:00  KBULK LOAD_RELEASE phase=pointer-read-max handle=28990 queued=1 fallback=0
+2026-12-26T12:44:23.334+08:00  KBULK POINTER phase=read from=0xfffffe00549046f0 to=0xfffffe0054904700 route=monotonic-max settle_ms=0 ack=1
+2026-12-26T12:44:23.334+08:00  KBULK WINDOW index=36 source=0xfffffe0054904700 offset=0x0 size=0x10 retarget=1
+2026-12-26T12:44:23.334+08:00  write64_max begin target=0xfffffe0054680230 value=0xfffffe0054904710
+2026-12-26T12:44:23.336+08:00  write64_max issued target=0xfffffe0054680230 value=0xfffffe0054904710 transport=loaded elapsed_ms=2
+2026-12-26T12:44:23.336+08:00  KBULK ACK phase=read value=0xfffffe0054904710 polls=1 elapsed_ms=0
+2026-12-26T12:44:23.336+08:00  KBULK LOAD_RELEASE phase=pointer-read-max handle=29001 queued=1 fallback=0
+2026-12-26T12:44:23.336+08:00  KBULK POINTER phase=read from=0xfffffe0054904700 to=0xfffffe0054904710 route=monotonic-max settle_ms=0 ack=1
+2026-12-26T12:44:23.336+08:00  KBULK WINDOW index=37 source=0xfffffe0054904710 offset=0x0 size=0x10 retarget=1
+2026-12-26T12:44:23.336+08:00  write64_max begin target=0xfffffe0054680230 value=0xfffffe0054904720
+2026-12-26T12:44:23.339+08:00  write64_max issued target=0xfffffe0054680230 value=0xfffffe0054904720 transport=loaded elapsed_ms=2
+2026-12-26T12:44:23.339+08:00  KBULK ACK phase=read value=0xfffffe0054904720 polls=1 elapsed_ms=0
+2026-12-26T12:44:23.339+08:00  KBULK LOAD_RELEASE phase=pointer-read-max handle=29012 queued=1 fallback=0
+2026-12-26T12:44:23.339+08:00  KBULK POINTER phase=read from=0xfffffe0054904710 to=0xfffffe0054904720 route=monotonic-max settle_ms=0 ack=1
+2026-12-26T12:44:23.339+08:00  KBULK WINDOW index=38 source=0xfffffe0054904720 offset=0x0 size=0x10 retarget=1
+2026-12-26T12:44:23.339+08:00  zero64 begin target=0xfffffe0054680230
+2026-12-26T12:44:23.341+08:00  zero64 issued target=0xfffffe0054680230 transport=post-store-reject elapsed_ms=1
+2026-12-26T12:44:23.341+08:00  write64_max begin target=0xfffffe0054680230 value=0xfffffe00547812cc
+2026-12-26T12:44:23.343+08:00  write64_max issued target=0xfffffe0054680230 value=0xfffffe00547812cc transport=loaded elapsed_ms=2
+2026-12-26T12:44:23.343+08:00  bootstrap_write64 composed disposable=0xfffffe0054680230 value=0xfffffe00547812cc
+2026-12-26T12:44:23.343+08:00  KBULK ACK phase=restore value=0xfffffe00547812cc polls=1 elapsed_ms=0
+2026-12-26T12:44:23.343+08:00  KBULK LOAD_RELEASE phase=pointer-restore-max handle=29028 queued=1 fallback=0
+2026-12-26T12:44:23.343+08:00  KBULK POINTER phase=restore from=0xfffffe0054904720 to=0xfffffe00547812cc route=h18_zero_max settle_ms=0 ack=1
+2026-12-26T12:44:23.343+08:00  write64_max begin target=0xfffffe0054680168 value=0xfffffe00547811d0
+2026-12-26T12:44:23.346+08:00  write64_max issued target=0xfffffe0054680168 value=0xfffffe00547811d0 transport=loaded elapsed_ms=2
+2026-12-26T12:44:24.552+08:00  KBULK LOAD_RELEASE phase=ack-restore-max handle=29035 queued=1 fallback=0
+2026-12-26T12:44:24.552+08:00  zero64 begin target=0xfffffe0054680158
+2026-12-26T12:44:24.566+08:00  zero64 issued target=0xfffffe0054680158 transport=post-store-reject elapsed_ms=13
+2026-12-26T12:44:24.566+08:00  zero64 begin target=0xfffffe0054680150
+2026-12-26T12:44:24.572+08:00  zero64 issued target=0xfffffe0054680150 transport=post-store-reject elapsed_ms=6
+2026-12-26T12:44:24.573+08:00  zero64 begin target=0xfffffe0054680220
+2026-12-26T12:44:24.579+08:00  zero64 issued target=0xfffffe0054680220 transport=post-store-reject elapsed_ms=6
+2026-12-26T12:44:24.579+08:00  zero64 begin target=0xfffffe0054680218
+2026-12-26T12:44:24.584+08:00  zero64 issued target=0xfffffe0054680218 transport=post-store-reject elapsed_ms=5
+2026-12-26T12:44:24.593+08:00  KBULK END windows=38 pointer_restored=1 ack_restored=1 controls_rearmed=1 elapsed_ms=6347
+2026-12-26T12:44:24.600+08:00  KBULK PROBE PASS magic=0xfeedfacf repeated=1 qword_write=1 qword_restore=1 buffer_write=1 buffer_restore=1 begin_ms=4936 first_read_ms=12 next_read_ms=7 repeat_read_ms=0 qword_ms=16 buffer_ms=122 end_ms=1261 total_ms=6363
+2026-12-26T12:44:24.605+08:00  KRW_API BULK_PROBE PASS
+2026-12-26T12:44:24.609+08:00  KRW_API INIT ready slide=0x0000000048f6c000 base=0xfffffe004ff78000 capabilities=0xbff elapsed_ms=6446

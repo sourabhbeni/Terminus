@@ -34,6 +34,7 @@ def main() -> None:
         ("iPhone12,3", "24B156"),
         ("iPhone12,8", "24B156"),
         ("iPhone12,8", "24A446"),
+        ("iPhone18,1", "24A446"),
         ("iPhone19,2", "24A446"),
         ("iPhone18,2", "24B156"),
         ("iPhone19,4", "24A94425"),
@@ -72,6 +73,8 @@ def main() -> None:
 
     engine = read(KRW / "krw.m")
     readme = read(ROOT / "readme.md")
+    assert '"iphone18,1-24A446-kaslr"' in profiles
+    assert "retargetableH18Seed" in engine
     assert "- (BOOL)prefersBulkProof" in engine
     assert "return UsesH12NativeReadCarrier(_profile);" in engine
     assert '#import "kaslr_slide.h"' in engine

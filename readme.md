@@ -104,6 +104,9 @@ Terminus has been tested on these device/build pairs:
 | iPhone 11 Pro (`iPhone12,3`) | 27.2.1 | `24B156` |
 | iPhone SE (2nd generation, `iPhone12,8`) | 27.0.1 | `24A446` |
 | iPhone SE (2nd generation, `iPhone12,8`) | 27.2.1 | `24B156` |
+| iPhone 17 Pro (`iPhone18,1`) | 27.0.1 | `24A446` |
+| iPhone 17 Pro Max (`iPhone18,2`) | 27.0.1 | `24A446` | (derived, unvalidated)
+| iPhone 17 Pro Max (`iPhone18,2`) | 27.2.1 | `24B156` |
 | iPhone 18 Pro (`iPhone19,2`) | 27.0.1 | `24A446` |
 | iPhone Duo (`iPhone19,4`) | 27.1 | `24A94425` |
 
@@ -129,6 +132,14 @@ its exact-build RemoteCall table for a UI-free `getpid()` call and SpringBoard
 overlay demonstration. See the [bring-up record](docs/IPHONE18_2_24B156.md); RemoteCall
 leaves boot-scoped exception state and requires a full reboot before another
 attempt. The upstream Demo UI is not enabled for this target by this profile.
+
+The `iPhone18,1` / `24A446` profile (iPhone 17 Pro, from
+[marksvia/17pro-Terminus](https://github.com/marksvia/17pro-Terminus)) is
+runtime-validated for mapped kernel read/write, the acknowledged bulk session
+and the SpringBoard RemoteCall overlay. See
+[docs/IPHONE18_1_24A446.md](docs/IPHONE18_1_24A446.md) and the
+[validation records](docs/validation/iphone18,1-24a446/README.md); RemoteCall
+cleanup is boot-scoped and requires a reboot.
 
 ## Credits
 

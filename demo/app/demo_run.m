@@ -7,7 +7,7 @@
 #import "rc_compat.h"
 #import "remotecall.h"
 
-static void DemoLog(NSString *line)
+void DemoLog(NSString *line)
 {
     NSLog(@"[Demo] %@", line);
     static NSFileHandle *handle;
@@ -41,8 +41,17 @@ static void ReportRemoteCallStage(void (^report)(DemoPhase), NSInteger stage)
     }
 }
 
+static NSString *DemoErrorSummary(NSError *error)
+{
+    if (!error) return @"none";
+    return [NSString stringWithFormat:@"%@ (%@/%ld userInfo=%@)",
+        error.localizedDescription ?: @"unknown",
+        error.domain ?: @"unknown", (long)error.code, error.userInfo];
+}
+
 static BOOL RunDuo(void (^report)(DemoPhase))
 {
+    DemoLog(@"Duo path: prepare worker token");
     RCDuoWorkerIOPrepareLocalToken();
     dispatch_async(dispatch_get_global_queue(QOS_CLASS_USER_INITIATED, 0), ^{
         RCDuoWorkerIOServer();
@@ -51,21 +60,29 @@ static BOOL RunDuo(void (^report)(DemoPhase))
     RCDuoWorkerIO io = {.fd = -1};
     NSError *error = nil;
     BOOL connected = RCDuoWorkerIOConnect(&io, NULL, &error);
+    DemoLog([NSString stringWithFormat:
+        @"Duo worker connect=%d fd=%d error=%@",
+        connected, io.fd, DemoErrorSummary(error)]);
     BOOL attached = connected && krw_duo_attach_worker_io(&io, &error);
+    DemoLog([NSString stringWithFormat:@"Duo worker attach=%d error=%@",
+        attached, DemoErrorSummary(error)]);
     BOOL passed = attached && krw_duo_remote_call(^(NSInteger stage) {
         ReportRemoteCallStage(report, stage);
     }, ^(NSString *line) {
         DemoLog(line);
     }, &error);
+    DemoLog([NSString stringWithFormat:@"Duo remote call passed=%d error=%@",
+        passed, DemoErrorSummary(error)]);
 
     if (attached) krw_duo_detach_worker_io();
     if (io.fd >= 0 && !krw_duo_worker_io_quarantined()) {
         RCDuoWorkerIOQuiesce(&io, NULL);
         RCDuoWorkerIOClose(&io);
     }
+    DemoLog(@"Duo cleanup finished");
     if (!passed) {
         DemoLog([NSString stringWithFormat:@"Duo RemoteCall failed: %@",
-            error.localizedDescription ?: @"unknown error"]);
+            DemoErrorSummary(error)]);
     }
     return passed;
 }
@@ -105,6 +122,9 @@ void RemoteCallRun(void (^phase)(DemoPhase))
         NSString *machine = nil;
         NSString *build = nil;
         RCDemoTarget target = RCDemoCurrentTarget(&machine, &build);
+        DemoLog([NSString stringWithFormat:
+            @"===== Demo run begin %@ machine=%@ build=%@ target=%lu =====",
+            NSDate.date, machine, build, (unsigned long)target]);
         if (target == RCDemoTargetUnsupported) {
             DemoLog([NSString stringWithFormat:@"unsupported target %@/%@",
                 machine, build]);
@@ -129,6 +149,9 @@ void RemoteCallRun(void (^phase)(DemoPhase))
                 report(DemoPhaseExploit);
             }
         });
+        DemoLog([NSString stringWithFormat:
+            @"krw_init returned status=%d error=%@",
+            status, krw_last_error() ?: @"none"]);
         if (status != KRWStatusOK) {
             DemoLog([NSString stringWithFormat:@"krw_init failed: %@",
                 krw_last_error()]);
@@ -142,8 +165,12 @@ void RemoteCallRun(void (^phase)(DemoPhase))
 
         BOOL x1RemoteCall = target == RCDemoTargetDuo24A94425 ||
             target == RCDemoTargetX1Phone24A446;
+        DemoLog([NSString stringWithFormat:@"RemoteCall path=%@",
+            x1RemoteCall ? @"duo-worker" : @"legacy"]);
         BOOL passed = x1RemoteCall ? RunDuo(report) :
             RunLegacy(info, report);
+        DemoLog([NSString stringWithFormat:@"RemoteCall overall=%@",
+            passed ? @"PASS" : @"FAIL"]);
         report(passed ? DemoPhaseDone : DemoPhaseFailed);
     });
 }

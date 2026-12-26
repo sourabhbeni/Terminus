@@ -7,15 +7,20 @@ on:
 
 jobs:
   build:
-
     runs-on: macos-26
-
     steps:
     - uses: actions/checkout@v4
-      
+    - name: Select newest Xcode
+      run: |
+        ls -d /Applications/Xcode*.app
+        NEWEST=$(ls -d /Applications/Xcode*.app | sort -V | tail -1)
+        echo "Selecting $NEWEST"
+        sudo xcode-select -s "$NEWEST"
+        xcodebuild -version
+        xcrun --sdk iphoneos --show-sdk-version
     - name: Make IPA
       run: bash ./build.sh
     - uses: actions/upload-artifact@v4
       with:
-       name: IPA Download
-       path: build/Terminus.ipa
+        name: IPA Download
+        path: build/Terminus.ipa

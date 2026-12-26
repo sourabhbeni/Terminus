@@ -22,10 +22,9 @@ and boot-scoped cleanup limit.
   requires a reboot. This is not a root, persistence, SPTM-bypass, or
   complete-jailbreak claim.
 
-## Derived (unvalidated) profiles
-
 - `iPhone18,2` / `24A446` (iPhone 17 Pro Max, iOS 27.0.1): derived
-  2026-12-26 from the exact Apple CDN kernelcache, which is byte-identical
-  (same SHA-256) to the runtime-validated iPhone18,1/24A446 kernelcache.
-  Not yet runtime-validated on iPhone18,2 hardware. See
+  2026-12-26 from the exact Apple CDN kernelcache (byte-identical, same
+  SHA-256, to the iPhone18,1/24A446 kernelcache) and runtime-validated
+  on iPhone18,2 hardware the same day: KRW PROOF PASS, KRW_API PROBE
+  PASS, kernel I/O conformance passed. See
   [`IPHONE18_2_24A446.md`](../docs/IPHONE18_2_24A446.md).

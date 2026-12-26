@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "status": "runtime-validated",
+  "machine": "iPhone18,2",
+  "build": "24B156",
+  "kernel_sha256": "f6f31ac427bed2cdcf1353a6d84e3c2897354a86b2cc708f0e330a99be9a5939",
+  "ane_interface": "com.apple.driver.AppleH16ANEInterface",
+  "addresses": {
+    "static_kernel_base": "0xfffffe000700c000",
+    "image_size": "0x4a14000",
+    "text_exec_base": "0xfffffe000ab94000",
+    "text_exec_probe_size": "0x100000",
+    "trace_ring_base": "0xfffffe000b9d9af0",
+    "trace_ring_counter": "0xfffffe000b9f1af0",
+    "scratch_base": "0xfffffe000ba1d000",
+    "scratch_size": "0x3000",
+    "host_vm_info64_control_base": "0xfffffe000b76c128",
+    "host_vm_info64_data_base": "0xfffffe000b86d030",
+    "host_vm_info64_size": "0x1a0",
+    "bulk_read_control_base": "0xfffffe000b76c218",
+    "bulk_read_data_base": "0xfffffe000b86d2cc",
+    "bulk_read_ack_control_base": "0xfffffe000b76c150",
+    "bulk_read_ack_data_base": "0xfffffe000b86d1d0"
+  },
+  "evidence": {
+    "host_stats_signature": "0xfffffe000ac13308",
+    "host_stats_variant": "umull",
+    "graphics_data_base": "0xfffffe000b9d50c8",
+    "graphics_data_size": "0x1ca48",
+    "hwx_cpu_subtype": 10,
+    "read_sink_planes": [235, 236],
+    "write_sink_planes": [91, 92],
+    "scratch_derivation": "final 0x3000 bytes of the outer BootKC writable __DATA segment before __LINKINFO; file-backed zero bytes and no static references",
+    "remote_call_offsets": "docs/IPHONE18_2_24B156.md",
+    "task_shared_region_slide_offset": "0x640"
+  },
+  "runtime_validated": true,
+  "templates_validated": true,
+  "runtime_validation": {
+    "date": "2026-12-26",
+    "capabilities": "0xfef",
+    "kaslr": "KASLR ONLY PASS",
+    "standard_proof": "KREAD PASS; KWRITE PASS size=0xd unaligned=1 cross_qword=1 neighbors=preserved restore=exact",
+    "bulk_probe": "KBULK PROBE PASS; qword_write=1 qword_restore=1 buffer_write=1 buffer_restore=1",
+    "bulk_cleanup": "pointer_restored=1 ack_restored=1 controls_rearmed=1",
+    "remote_call_getpid": "RC DUO RESULT function=getpid value=37 expected=37",
+    "remote_call_overlay": "RC DUO CALL overlay=PASS",
+    "remote_call_cleanup": "state, fields and task guard restored; boot-scoped exception handler retained; full reboot before another RemoteCall attempt"
+  }
+}

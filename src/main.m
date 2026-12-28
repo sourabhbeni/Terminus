@@ -20,6 +20,7 @@ static NSString *SystemValue(const char *name)
 @interface TerminusViewController : UIViewController
 @property(nonatomic) UITextView *output;
 @property(nonatomic) UIButton *runButton;
+@property(nonatomic) UIButton *fastButton;
 @property(nonatomic) NSMutableArray<NSString *> *pendingLogs;
 @property(nonatomic) BOOL logFlushPending;
 @property(nonatomic) BOOL running;
@@ -31,7 +32,7 @@ static NSString *SystemValue(const char *name)
 - (NSString *)headerText
 {
     return [NSString stringWithFormat:
-        @"Terminus\n%@ / %@\n\nTap RUN TESTS to initialize and verify kernel I/O.\n",
+        @"Terminus\n%@ / %@\n\nTap FAST INIT to initialize only (no conformance tests), or RUN TESTS to initialize and verify kernel I/O.\n",
         SystemValue("hw.machine"), SystemValue("kern.osversion")];
 }
 
@@ -61,8 +62,19 @@ static NSString *SystemValue(const char *name)
     [self.runButton addTarget:self action:@selector(run)
              forControlEvents:UIControlEventTouchUpInside];
 
+    self.fastButton = [UIButton buttonWithType:UIButtonTypeSystem];
+    self.fastButton.translatesAutoresizingMaskIntoConstraints = NO;
+    self.fastButton.backgroundColor = UIColor.systemGreenColor;
+    self.fastButton.tintColor = UIColor.blackColor;
+    self.fastButton.titleLabel.font = [UIFont monospacedSystemFontOfSize:14
+                                                               weight:UIFontWeightSemibold];
+    [self.fastButton setTitle:@"FAST INIT (NO TESTS)" forState:UIControlStateNormal];
+    [self.fastButton addTarget:self action:@selector(runFast)
+             forControlEvents:UIControlEventTouchUpInside];
+
     [self.view addSubview:self.output];
     [self.view addSubview:self.runButton];
+    [self.view addSubview:self.fastButton];
     UILayoutGuide *safe = self.view.safeAreaLayoutGuide;
     [NSLayoutConstraint activateConstraints:@[
         [self.output.topAnchor constraintEqualToAnchor:safe.topAnchor],
@@ -70,7 +82,12 @@ static NSString *SystemValue(const char *name)
                                                   constant:12],
         [self.output.trailingAnchor constraintEqualToAnchor:safe.trailingAnchor
                                                    constant:-12],
-        [self.output.bottomAnchor constraintEqualToAnchor:self.runButton.topAnchor],
+        [self.output.bottomAnchor constraintEqualToAnchor:self.fastButton.topAnchor],
+        [self.fastButton.leadingAnchor constraintEqualToAnchor:self.output.leadingAnchor],
+        [self.fastButton.trailingAnchor constraintEqualToAnchor:self.output.trailingAnchor],
+        [self.fastButton.bottomAnchor constraintEqualToAnchor:self.runButton.topAnchor
+                                                    constant:-8],
+        [self.fastButton.heightAnchor constraintEqualToConstant:44],
         [self.runButton.leadingAnchor constraintEqualToAnchor:self.output.leadingAnchor],
         [self.runButton.trailingAnchor constraintEqualToAnchor:self.output.trailingAnchor],
         [self.runButton.bottomAnchor constraintEqualToAnchor:safe.bottomAnchor
@@ -144,16 +161,28 @@ static NSString *SystemValue(const char *name)
     dispatch_async(dispatch_get_main_queue(), ^{
         self.running = NO;
         self.runButton.enabled = status != KRWStatusOK;
+        self.fastButton.enabled = status != KRWStatusOK;
         [self.runButton setTitle:status == KRWStatusOK ? @"PASS" : @"TRY AGAIN"
                          forState:UIControlStateNormal];
     });
 }
 
+- (void)runFast
+{
+    [self runWithTests:NO];
+}
+
 - (void)run
+{
+    [self runWithTests:YES];
+}
+
+- (void)runWithTests:(BOOL)withTests
 {
     if (self.running) return;
     self.running = YES;
     self.runButton.enabled = NO;
+    self.fastButton.enabled = NO;
     self.output.text = self.headerText;
     [self.runButton setTitle:@"INITIALIZING" forState:UIControlStateNormal];
     [self appendStage:@"1/2  Initialize"];
@@ -206,7 +235,7 @@ static NSString *SystemValue(const char *name)
                    [build isEqualToString:@"24A94425"]) {
             suite = @"libkrw conformance";
         }
-        if (stableSocket || !proofDuringInit) {
+        if (withTests && (stableSocket || !proofDuringInit)) {
             [self setRunTitle:@"TESTING"];
             [self appendStage:[NSString stringWithFormat:@"2/2  %@", suite]];
             [self append:stableSocket ?
@@ -230,7 +259,7 @@ static NSString *SystemValue(const char *name)
         }
 
         KRWInfo info = krw_info();
-        if (stableSocket) {
+        if (withTests && stableSocket) {
             status = krw_deinit();
             if (status != KRWStatusOK) {
                 [self appendStage:@"FAIL"];
@@ -241,7 +270,9 @@ static NSString *SystemValue(const char *name)
             }
         }
         [self appendStage:@"PASS"];
-        [self append:[NSString stringWithFormat:@"%@ passed.", suite]];
+        [self append:withTests ?
+            [NSString stringWithFormat:@"%@ passed.", suite] :
+            @"Fast init done — conformance tests skipped."];
         [self append:[NSString stringWithFormat:
             @"Kernel base: %#llx\nKernel slide: %#llx\nCapabilities: %#llx",
             info.kernelBase, info.kernelSlide, info.capabilities]];
